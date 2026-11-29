@@ -1,12 +1,17 @@
 # Floorhand
 
-A shop assistant answers the shop's Telegram customers without taking out the phone and without turning away from the customer in front of them. At a real appliance store we measured the cost of not doing that: in one week 37% of its Telegram chats ended with the bot calling a human, and those customers then waited 102 minutes for a first reply (median). Floorhand puts the waiting question on Even Realities G2 glasses with a reply built from the shop's own catalog, price and stock included. One touch on the glasses or the R1 ring sends it. If the catalog does not back the answer, there is no send button: the seller says one sentence ("say we deliver Thursday") and the reply is rewritten.
+**A seller on the shop floor sees a Telegram customer's question on Even Realities G2 and answers it with one touch. The reply is built from the shop's own catalog. When the catalog can't back it, the glasses say NOT SURE and won't send.**
 
-On 30 real questions the shop's bot gave up on, Floorhand invented no price in 180 drafts, and 16 of 30 replies were ready to send after at most one spoken sentence from the seller ([eval](eval/RESULTS.md)).
+- **0 invented prices in 180 drafts**, on 30 real questions the shop's bot gave up on. After one spoken sentence from the seller, 16 of 30 replies were ready to send ([eval](eval/RESULTS.md)).
+- **102 minutes**: how long customers of a real appliance store waited for a first human reply (median) after the bot handed them to a manager. That happened in 37% of its Telegram chats in one week ([numbers and method](eval/PAIN_STATS.md)).
+- **What Even AI can't do here:** Even AI answers the questions you ask it. It can't hear a customer who wrote to your shop's Telegram bot, and it doesn't know your prices and stock.
+- **No hardware, said up front:** we don't have G2. Everything runs in the official Even Hub simulator against our live server and a real Telegram bot. You can [try it in 2 minutes](#try-it-yourself-in-2-minutes).
+
+The moment we built for: a customer asks about something the catalog doesn't cover. A notification app would show it and leave the seller to type. Floorhand shows NOT SURE with no send button. The seller holds, says one sentence ("we deliver to Odesa on Friday"), and Claude rewrites the reply with that fact. The seller never turns away from the person in front of them.
 
 Built for **Heads Up: Even Realities Hackathon** (DoraHacks, 23-29 Nov 2026). Tracks: **01 Messaging & News (Telegram)** and **04 AI Assistants (Claude)**, joined in one flow: a Telegram question goes in, Claude drafts from the catalog, the reply goes back to Telegram.
 
-Demo video (2:41): https://youtu.be/KW3w1rSqhEk
+Demo video (2:45): https://youtu.be/hb3WKkrB1vY
 
 ![Card on the glasses: question, catalog reply, tap to send](docs/evidence/2411_voice_edit_monday.png)
 
@@ -14,7 +19,7 @@ Demo video (2:41): https://youtu.be/KW3w1rSqhEk
 
 TechnoTochka (tt.ua) sells home appliances in five Ukrainian cities and already runs a Telegram bot. We read eight days of its logs (13-20 Nov 2026, `eval/PAIN_STATS.md`):
 
-- 267 conversations, **37% ended with the bot calling a human**;
+- 267 conversations, **37% ended with the bot handing the customer to a manager**;
 - after that, the customer waited **102 minutes for the first reply (median)**, 13.5 hours at the 75th percentile;
 - 30 of 66 hand-offs got no reply in the chat at all.
 
