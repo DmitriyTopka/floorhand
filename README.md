@@ -13,7 +13,7 @@ Built for **Heads Up: Even Realities Hackathon** (DoraHacks, 23-29 Nov 2026). Tr
 
 Demo video (2:45): https://youtu.be/hb3WKkrB1vY
 
-![Card on the glasses: question, catalog reply, tap to send](docs/evidence/2411_voice_edit_monday.png)
+![The whole loop in 8 seconds (3x speed): Telegram question, catalog reply on the G2 simulator, one tap, answer in Telegram](docs/demo_cycle.gif)
 
 ## The moment it is for
 
