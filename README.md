@@ -72,6 +72,10 @@ Then we gave each unfinished question the one fact the manager had (the first se
 
 Voice edit, checked live on 24 Nov with the simulator and a real microphone: a 6.3 s phrase, transcribed on our server in 3.75 s, three new drafts from Claude in 3.6 s.
 
+## Who pays
+
+The store, per seller seat. Claude costs about 1 cent per question: three drafts for all 30 questions above came to 0.15-0.26 USD, and the voice-edit run cost 0.25 USD for 26 questions with three drafts each.
+
 ## Safety and privacy
 
 - **Consent first.** No customer text reaches Claude without an explicit tap on "OK, AI may draft". "Human only" customers get template drafts built from the catalog, no AI. `/forget` deletes consent and messages. This follows Telegram's Bot Platform Developer Terms, 4.3: user-submitted data may be used with clear notice and explicit, revocable consent.
