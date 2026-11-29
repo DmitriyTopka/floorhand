@@ -3,7 +3,7 @@
 **A seller on the shop floor sees a Telegram customer's question on Even Realities G2 and answers it with one touch. The reply is built from the shop's own catalog. When the catalog can't back it, the glasses say NOT SURE and won't send.**
 
 - **0 invented prices in 180 drafts**, on 30 real questions the shop's bot gave up on. After one spoken sentence from the seller, 16 of 30 replies were ready to send ([eval](eval/RESULTS.md)).
-- **102 minutes**: how long customers of a real appliance store waited for a first human reply (median) after the bot handed them to a manager. That happened in 37% of its Telegram chats in one week ([numbers and method](eval/PAIN_STATS.md)).
+- **102 minutes**: how long customers of a real appliance store waited for a first human reply (median) after the bot handed them to a manager. That happened in 37% of its Telegram chat-days in one week, 34% counted by unique chats ([numbers and method](eval/PAIN_STATS.md)).
 - **What Even AI can't do here:** Even AI answers the questions you ask it. It can't hear a customer who wrote to your shop's Telegram bot, and it doesn't know your prices and stock.
 - **No hardware, said up front:** we don't have G2. Everything runs in the official Even Hub simulator against our live server and a real Telegram bot. You can [try it in 2 minutes](#try-it-yourself-in-2-minutes).
 
@@ -19,7 +19,7 @@ Demo video (2:45): https://youtu.be/hb3WKkrB1vY
 
 TechnoTochka (tt.ua) sells home appliances in five Ukrainian cities and already runs a Telegram bot. We read eight days of its logs (13-20 Nov 2026, `eval/PAIN_STATS.md`):
 
-- 267 conversations, **37% ended with the bot handing the customer to a manager**;
+- 267 chat-days (211 unique chats), **37% ended with the bot handing the customer to a manager** (34% of unique chats);
 - after that, the customer waited **102 minutes for the first reply (median)**, 13.5 hours at the 75th percentile;
 - 30 of 66 hand-offs got no reply in the chat at all.
 
@@ -97,7 +97,7 @@ The store, per seller seat. Claude costs about 1 cent per question: three drafts
 - `onEvenHubEvent` for all five gestures: click, double click, scroll up and down, long press and release.
 - `audioControl` and `audioEvent.audioPcm` for push-to-talk: 16 kHz PCM from the G2 microphone, sent to our server only while the seller holds.
 - `shutDownPageContainer` on double tap; `FOREGROUND_ENTER_EVENT` to refresh when the app comes back.
-- `app.json` declares only `g2-microphone`. Packaged with `evenhub pack`.
+- `app.json` declares two permissions: `network`, whitelisted to our one server, and `g2-microphone`. Packaged with `evenhub pack`.
 
 What we missed in the SDK and in Telegram: [`FEATURE_REQUESTS.md`](FEATURE_REQUESTS.md).
 
@@ -169,6 +169,6 @@ Only a written plan (problem, scope, judging map). No code, no repository. This 
 |---|---|
 | Usefulness on G2 (30%) | The moment above; the card shows who waits and for how long, one glance |
 | Read and write (25%) | Tap sends a catalog-backed reply; hold and say one sentence to rewrite; no long dictation |
-| Technical (20%) | Live end to end on Telegram; 17 tests; eval on 30 real questions |
+| Technical (20%) | Live end to end on Telegram; 20 tests; eval on 30 real questions |
 | Display and voice UX (15%) | Four text blocks for 576 x 288, source of facts on screen, NOT SURE label, push-to-talk |
 | Business and safety (10%) | Real shop data and pain numbers; consent, /forget, price guard, keys on the server |

@@ -1,6 +1,6 @@
 """Shared loader for TT bot daily review dumps.
 
-Reads memory/tt-bot/daily_review_2026-11-*/raw/dump.json (same dialogs as the
+Reads the shop bot's daily log dumps (daily_review_2026-11-*/raw/dump.json; same dialogs as the
 per-chat *.md files in raw/, checked 1:1 by chat id), merges every chat across
 days and de-duplicates messages by (ts, author, content).
 Nothing here writes personal data anywhere; masking lives in pii.py.

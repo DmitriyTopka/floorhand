@@ -1,57 +1,48 @@
-# Сколько покупатель ждёт менеджера: бот ТехноТочки, 13-20.11.2026
+# How long a customer waits for a person: TechnoTochka's Telegram bot, 13-20 Nov 2026
 
-Сводка по логам Telegram-бота tt.ua за восемь дней. Цифры посчитаны скриптом `tools/pain_stats.py`, машинный вывод лежит рядом в `pain_stats.json`. Персональных данных в этом файле нет.
+Eight days of logs from the tt.ua Telegram bot, used with the shop's permission. The numbers come from `tools/pain_stats.py`; its raw output is `pain_stats.json` next to this file. There is no personal data in this file.
 
-## Итог
+## Result
 
-Покупатель, чей вопрос бот передал человеку, ждёт первого ответа менеджера в чате **102 минуты по медиане**. **75-й перцентиль 814 минут**, это 13.5 часа. Из 66 эскалаций за неделю на 30 ответа менеджера в переписке нет вообще.
+When the bot hands a customer to a person, the customer waits **102 minutes (median)** for the manager's first message in the chat. The 75th percentile is **814 minutes**, about 13.5 hours. Of 66 hand-offs in the week, 30 have no manager reply in the chat at all.
 
-| Показатель | Значение |
+| Measure | Value |
 |---|---|
-| Диалогов (чат за день, сумма по 8 дням) | 267 |
-| Из них с эскалацией (поле escalations не пустое) | 99 (37%) |
-| Уникальных чатов за 8 дней | 211 |
-| Уникальных чатов с эскалацией | 71 (34%) |
-| Эскалаций, сработавших внутри окна 13.11-20.11 | 66 |
-| ...из них менеджер потом написал в чат | 36 |
-| ...из них ответа менеджера в логе нет | 30 |
-| **Ожидание: последнее сообщение клиента до первого ответа менеджера, медиана** | **101.9 мин** |
-| **То же, 75-й перцентиль** | **813.6 мин** |
-| То же, 90-й перцентиль | 2714.5 мин (около 45 часов) |
-| Минимум / максимум | 9.3 мин / 7552.8 мин (5.2 суток) |
-| Ответили быстрее 30 минут | 3 из 36 |
-| Ждали дольше часа / дольше 3 часов | 64% / 36% |
+| Chat-days (one chat on one day; summed over 8 days) | 267 |
+| ...with a hand-off to a manager | 99 (37%) |
+| Unique chats over 8 days | 211 |
+| ...with a hand-off | 71 (34%) |
+| Hand-offs that fired inside the 13-20 Nov window | 66 |
+| ...the manager later wrote in the chat | 36 |
+| ...no manager reply in the log | 30 |
+| **Wait: customer's last message to the manager's first reply, median** | **101.9 min** |
+| **Same, 75th percentile** | **813.6 min** |
+| Same, 90th percentile | 2714.5 min (about 45 hours) |
+| Min / max | 9.3 min / 7552.8 min (5.2 days) |
+| Answered within 30 minutes | 3 of 36 |
+| Waited over an hour / over 3 hours | 64% / 36% |
 
-## Доказательства
+So "37%" in the README means 37% of chat-days (99 of 267). Counted by unique chats it is 34% (71 of 211).
 
-[ПРОВЕРЕНО] Источник: `memory/tt-bot/daily_review_2026-11-13 ... 2026-11-20/raw/dump.json`. Это те же диалоги, что и файлы `raw/<chat_id>.md`: по каждому дню множества chat_id совпали один в один (34, 19, 13, 45, 43, 34, 43, 36 чатов). В dump.json у каждого сообщения есть автор (client, bot, manager) и метка времени в секундах Unix, поэтому считать по нему точнее, чем разбирать md, где за эти дни встречается шесть разных форматов заголовков.
+## What else the logs show
 
-[ПРОВЕРЕНО] В каждом дневном дампе лежит полная история чата: длина history равна turns_total у всех 267 записей. Один и тот же чат часто попадает в несколько дней, поэтому для эскалаций я склеиваю чат по всем дням и убираю повторы сообщений по паре (время, автор, текст).
+- The bot itself waits before calling a person: from the customer's last message to the hand-off, median 30.6 minutes (the bot's own alert says "the customer has waited 31 min without an answer"). After the hand-off, the first manager message takes another 63.2 minutes (median; 75th percentile 425.4 minutes).
+- Working hours matter a lot. Customers who wrote while the pickup point was open (Mon-Fri 9:00-19:00, Sat 9:00-18:00) waited 97.7 minutes median (29 cases). Outside those hours, 643.4 minutes median (7 cases).
+- For comparison, on the 30 product questions in our eval set (`questions.json`), managers replied faster: median 5.4 minutes, 75th percentile 24.8, 90th percentile 126.5. In 13 of those 30 the bot had answered first, but the answer still needed a person (an exact date, stock in a given city, what is in the box).
 
-[ПРОВЕРЕНО] Метки времени эскалаций и сообщений идут в одной шкале. Между последним сообщением клиента и моментом эскалации медиана 30.6 мин, 75-й перцентиль 31.2 мин, а в тексте сигнала бот пишет «клієнт чекає 31 хв без відповіді». То есть бот сам ждёт около получаса и только потом зовёт менеджера.
+## Method
 
-[ПРОВЕРЕНО] После эскалации до первого сообщения менеджера проходит ещё 63.2 мин по медиане (75-й перцентиль 425.4 мин).
+1. Window: 13 Nov 2026 00:00 to 21 Nov 2026 00:00, Kyiv time (UTC+2).
+2. A "chat-day" is one chat in one day's log dump. A chat active on three days counts three times, which is why unique chats are shown separately.
+3. "With a hand-off": the record has a non-empty `escalations` list. The dump keeps only the latest hand-off per chat.
+4. A hand-off event is a unique pair (chat_id, escalated_at). 8 records fired before 13 Nov (old hand-offs in long chats) and are left out of the wait.
+5. For each event: the customer's last message at or before the hand-off, then the first message from the manager after it.
+6. Wait = manager reply time minus that customer message time, in minutes. Percentiles use linear interpolation (numpy's default); see `pct` in `pain_stats.py`.
+7. Hand-offs with no manager reply in the log get no number and are not in the median. They are listed separately.
 
-[ПРОВЕРЕНО] Рабочие часы влияют сильно. Если клиент написал в рабочее время пункта выдачи (пн-пт 9:00-19:00, сб 9:00-18:00, так менеджер сам пишет график в одном из чатов), медиана 97.7 мин, 75-й перцентиль 310.5 мин, случаев 29. Если вне рабочего времени, медиана 643.4 мин, 75-й перцентиль 1167.5 мин, случаев 7.
+## What these numbers don't tell you
 
-[ПРОВЕРЕНО] Для сравнения, на отобранных 30 вопросах про конкретный товар (`questions.json`) менеджер отвечает быстрее: медиана 5.4 мин, 75-й перцентиль 24.8 мин, 90-й 126.5 мин. В 13 из 30 бот успел ответить раньше менеджера, но ответ всё равно требовал человека (точная дата, наличие в конкретном городе, комплектация).
-
-## Метод
-
-1. Окно: 13.11.2026 00:00 до 21.11.2026 00:00 по Киеву (UTC+2, в ноябре перехода на летнее время нет).
-2. «Диалог» в первой строке таблицы: запись чата в дампе одного дня. Один чат, активный три дня, даёт три диалога. Поэтому отдельно приведены уникальные чаты.
-3. «С эскалацией»: у записи не пустой список escalations. В дампе у чата хранится только последняя эскалация (поля chat_id, escalated_at, reminders_sent, last_signal).
-4. Событие эскалации: уникальная пара (chat_id, escalated_at). 8 записей сработали раньше 13.11 (старые эскалации в долгих чатах), они в расчёт ожидания не входят.
-5. Для каждого события беру последнее сообщение клиента с временем не позже escalated_at. Затем первое сообщение автора manager после него. Рекламную рассылку «Ви вже зверталися до консультанта ТехноТочки...» я бы не считал ответом и исключил бы, но после эскалаций в этом окне она ни разу не встретилась.
-6. Ожидание = время ответа менеджера минус время того сообщения клиента, в минутах. Перцентили считаются линейной интерполяцией между соседними значениями (как numpy по умолчанию), код в `pain_stats.py`, функция `pct`.
-7. События без ответа менеджера в логе не подставляются никаким числом и не входят в медиану. Они показаны отдельной строкой.
-
-## Не проверено
-
-[ВЫВОД] 30 эскалаций без ответа, скорее всего, не означают 30 брошенных покупателей. Только в 7 из них последнее сообщение клиента содержит вопросительный знак. Многие эскалации сработали на «Дякую», «Навзаєм!», «Допомогли», то есть на прощание, которому ответ не нужен. Ещё часть менеджеры, судя по репликам вроде «так, можете спробувати набрати», закрыли звонком, а звонок в чат не попадает. Вручную я эти 30 случаев не размечал.
-
-[ВЫВОД] Медиана 102 минуты, вероятно, завышает задержку на живые вопросы о товаре. В выборку попадают и вопросы про документы, бухгалтерию и рекламации, где менеджер сам ждёт другой отдел: самые длинные ожидания (3-5 суток) как раз такие. На 30 товарных вопросах задержка заметно меньше, см. выше.
-
-[ВЫВОД] У эскалаций за 20.11 до конца данных меньше суток, ответ мог прийти позже. Таких среди неотвеченных 3, на итог это почти не влияет.
-
-[НЕ ЗНАЮ] Сколько вопросов менеджеры закрыли по телефону или в другом мессенджере. В логах бота этого нет.
+- The 30 unanswered hand-offs are probably not 30 abandoned customers. Only 7 of them end with a question mark. Many fired on "thanks" or a goodbye, and some were likely closed by phone, which the chat log can't see.
+- The 102-minute median probably overstates the delay on live product questions. It also covers documents, accounting and returns, where the manager waits for another department; the longest waits (3-5 days) are of that kind. On the 30 product questions the delay is much shorter, see above.
+- Hand-offs on 20 Nov had less than a day of data after them. 3 of the unanswered ones are like that, which barely moves the result.
+- We can't see how many questions managers closed by phone or in another messenger.
